@@ -1,20 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from routes.get.usuarios import router as usuarios_router
-from routes.set.deshabilitar_usuario import router as deshabilitar_usuario_router
-from routes.set.habilitar_usuario import router as habilitar_usuario_router
-from routes.delete.eliminar_usuario import router as eliminar_usuario_router
-from routes.create.crear_usuario import router as crear_usuario_router
-from routes.auth.login import router as login_router
-from routes.auth.cambiar_pass import router as cambiar_pass_router
 import os
-
 from dotenv import load_dotenv
+
+from routers.reclamos.reclamos import router as reclamos_router
 
 load_dotenv()
 
-app = FastAPI(title="API mortadela", version="1.0.0")
+app = FastAPI(title="API Mortadela Mail", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -29,15 +22,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Registrar routers
-app.include_router(usuarios_router)
-app.include_router(deshabilitar_usuario_router)
-app.include_router(habilitar_usuario_router)
-app.include_router(eliminar_usuario_router)
-app.include_router(crear_usuario_router)
-app.include_router(login_router)
-app.include_router(cambiar_pass_router)
+app.include_router(reclamos_router)
 
 @app.get("/")
 def hola():
-    return {"mensaje": "Hola, mundo!"}
+    return {"mensaje": "API de Reclamos y Reportes"}
