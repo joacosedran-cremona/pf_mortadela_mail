@@ -14,17 +14,6 @@ Get-ChildItem -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -
 ```
 
 ## Dependencias
-
-```bash
-pip install fastapi uvicorn mysql-connector-python
-```
-
-O usando requirements.txt:
-
-```bash
-pip install -r requirements.txt
-```
-
 ### Limpiar
 
 ## pycache
