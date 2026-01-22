@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 
 from routers.reclamos.reclamos import router as reclamos_router
+from routers.recuperacion.recuperacion import router as recuperacion_router
 
 load_dotenv()
 
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 
 app.include_router(reclamos_router)
+app.include_router(recuperacion_router)
 
 @app.get("/")
 def hola():

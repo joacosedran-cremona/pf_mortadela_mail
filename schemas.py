@@ -6,3 +6,8 @@ class ReclamoForm(BaseModel):
     area: str
     reporte: str
     email: EmailStr
+
+class RecuperacionForm(BaseModel):
+    nombre: str
+    apellido: str
+    email: EmailStr
